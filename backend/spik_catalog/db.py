@@ -82,7 +82,7 @@ def upsert(conn: sqlite3.Connection, sounds: list[Sound]) -> int:
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(id) DO UPDATE SET title=excluded.title, page_url=excluded.page_url,
                  audio_url=excluded.audio_url, duration_sec=excluded.duration_sec,
-                 region=COALESCE(excluded.region, sounds.region), tags=excluded.tags,
+                 region=COALESCE(sounds.region, excluded.region), tags=excluded.tags,
                  license=excluded.license, author=excluded.author, updated_at=datetime('now')""",
             (s.id, s.title, s.source, s.page_url, s.audio_url, s.duration_sec, s.region,
              json.dumps(s.tags, ensure_ascii=False), s.license, s.author),

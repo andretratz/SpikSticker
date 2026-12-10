@@ -39,8 +39,16 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             runCatching { AudioSource.load(getApplication(), uri) }
                 .onSuccess { l -> _state.update { it.copy(loading = false, file = l.file, totalMs = l.durationMs, range = Trim.initial(l.durationMs)) } }
-                .onFailure { e -> _state.update { it.copy(loading = false, error = e.message ?: "Erro ao carregar o áudio.") } }
+                .onFailure { e -> _state.update { it.copy(loading = false, error = friendly(e)) } }
         }
+    }
+
+    private fun friendly(e: Throwable): String = when (e) {
+        is java.net.UnknownHostException, is java.net.ConnectException, is java.net.SocketTimeoutException ->
+            "Sem conexão para baixar o áudio. Confira a internet e tente de novo."
+        is javax.net.ssl.SSLException, is java.security.cert.CertificateException ->
+            "Não consegui uma conexão segura com o site do áudio. Tente outra rede."
+        else -> e.message ?: "Erro ao carregar o áudio."
     }
 
     fun setRange(startMs: Long, endMs: Long) =
