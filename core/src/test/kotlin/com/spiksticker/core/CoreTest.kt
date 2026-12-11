@@ -43,3 +43,22 @@ class CoreTest {
         assertEquals(512 to 512, StickerSpec.fit(10, 10))
     }
 }
+
+class LocalCatalogTest {
+    private val cat = LocalCatalog(listOf(
+        Sound("1", "Tá pegando fogo, bicho!", "myinstants", "p", "a", region = "br", tags = listOf("faustão")),
+        Sound("2", "Bruh", "myinstants", "p", "b", region = "us"),
+        Sound("3", "Bruh sound effect #2", "myinstants", "p", "c", region = "us"),
+    ))
+
+    @Test fun semAcentoEPrefixo() {
+        assertEquals(listOf("1"), cat.search("ta peg").map { it.id })
+        assertEquals(listOf("1"), cat.search("FAUSTAO").map { it.id })
+    }
+
+    @Test fun regiaoVazioEOcultos() {
+        assertEquals(listOf("2", "3"), cat.search("bruh", region = "us").map { it.id })
+        assertEquals(3, cat.search("").size)
+        assertEquals(listOf("3"), cat.search("bruh", hidden = setOf("2")).map { it.id })
+    }
+}

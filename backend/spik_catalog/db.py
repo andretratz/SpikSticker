@@ -125,7 +125,7 @@ def search(conn: sqlite3.Connection, q: str, use: str = "all", region: str | Non
     sql_where = " AND ".join(where)
     total = conn.execute(f"SELECT count(*) FROM sounds s WHERE {sql_where}", params).fetchone()[0]
     rows = conn.execute(f"SELECT s.* FROM sounds s WHERE {sql_where} ORDER BY s.title LIMIT ?",
-                        params + [max(1, min(limit, 200))]).fetchall()
+                        params + [max(1, limit)]).fetchall()
     return [_row(r) for r in rows], total
 
 

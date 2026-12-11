@@ -25,7 +25,7 @@ def health() -> dict:
 
 @app.get("/search")
 def search(q: str = "", use: Literal["all", "commercial"] = "all", region: str | None = None, limit: int = 50) -> dict:
-    items, total = db.search(_conn, q, use=use, region=region, limit=limit)
+    items, total = db.search(_conn, q, use=use, region=region, limit=max(1, min(limit, 200)))
     return {"items": [s.to_api() for s in items], "total": total}
 
 

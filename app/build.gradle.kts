@@ -15,8 +15,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        // Endereço do backend do catálogo. 10.0.2.2 é o computador visto de dentro do emulador.
-        buildConfigField("String", "CATALOG_URL", "\"http://10.0.2.2:8000\"")
+        // Endereço do servidor do catálogo. Vazio = usa só a cópia embutida (assets/catalog.json).
+        // Para testar com o backend no emulador, use "http://10.0.2.2:8000".
+        buildConfigField("String", "CATALOG_URL", "\"\"")
     }
 
     // Duas versões do app, cada uma com a sua pasta em app/src/:

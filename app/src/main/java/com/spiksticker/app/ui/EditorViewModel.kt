@@ -69,9 +69,9 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun report(soundId: String) {
         viewModelScope.launch {
-            runCatching { CatalogClient().report(soundId, "denunciado pelo app") }
+            runCatching { CatalogClient(getApplication()).report(soundId, "denunciado pelo app") }
                 .onSuccess { _state.update { it.copy(reported = true) } }
-                .onFailure { e -> _state.update { it.copy(error = "Não consegui enviar a denúncia: ${e.message}") } }
+                .onFailure { e -> _state.update { it.copy(error = "Não consegui registrar a denúncia: ${e.message}") } }
         }
     }
 }

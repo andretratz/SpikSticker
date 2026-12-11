@@ -35,8 +35,19 @@ Requer JDK 17+ e Android SDK 36 (ou abra a pasta no Android Studio).
 ./gradlew assembleSemAnunciosDebug      # ou assembleComAnunciosDebug
 ```
 
-O app procura o catálogo em `http://10.0.2.2:8000` (o computador, visto do emulador).
-Troque `CATALOG_URL` em `app/build.gradle.kts` para usar num celular de verdade.
+O app já traz uma cópia do catálogo em `app/src/main/assets/catalog.json` (memes do Myinstants,
+BR e EUA) e busca nela sem internet. Os áudios em si são baixados da origem na hora de usar.
+Para usar um servidor do catálogo, preencha `CATALOG_URL` em `app/build.gradle.kts`
+(no emulador, `http://10.0.2.2:8000`); se ele não responder, o app volta para a cópia embutida.
+
+Atualizar a cópia embutida:
+
+```
+cd backend
+.venv/bin/python -m spik_catalog.crawl myinstants --region br --pages 6
+.venv/bin/python -m spik_catalog.crawl myinstants --region us --pages 6
+.venv/bin/python -m spik_catalog.export ../app/src/main/assets/catalog.json
+```
 
 ## Rodar o catálogo
 

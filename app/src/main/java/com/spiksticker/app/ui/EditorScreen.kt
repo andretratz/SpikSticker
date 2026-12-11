@@ -136,7 +136,7 @@ fun EditorScreen(audioUri: Uri, title: String, catalogSoundId: String?, onBack: 
 
             if (catalogSoundId != null) {
                 TextButton(onClick = { vm.report(catalogSoundId) }, enabled = !s.reported) {
-                    Text(if (s.reported) "Denúncia enviada" else "Denunciar este som")
+                    Text(if (s.reported) "Denúncia registrada, o som foi escondido" else "Denunciar este som")
                 }
             }
         }
