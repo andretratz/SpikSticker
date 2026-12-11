@@ -94,6 +94,16 @@ def crawl_myinstants(client: PoliteClient, region: str, pages: int = 1) -> list[
     return found
 
 
+def crawl_myinstants_search(client: PoliteClient, query: str, region: str | None = "br", pages: int = 1) -> list[Sound]:
+    """Busca no Myinstants (para adicionar memes pedidos que não estão nas listas populares)."""
+    lang = "en" if region == "us" else "pt"
+    found: list[Sound] = []
+    for page in range(1, pages + 1):
+        r = client.get(f"{MYINSTANTS}/{lang}/search/", params={"name": query, "page": page})
+        found += parse_myinstants(r.text, region)
+    return found
+
+
 # ---------------- Openverse (API oficial, Creative Commons) ----------------
 
 OPENVERSE = "https://api.openverse.org/v1/audio/"
